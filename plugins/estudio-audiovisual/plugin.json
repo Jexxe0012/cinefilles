@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "estudio-audiovisual",
+  "version": "1.0.0",
+  "description": "Produce y edita videos con montaje local y ElevenLabs opcional para voz, música y efectos."
+}

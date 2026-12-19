@@ -1,0 +1,20 @@
+{
+  "name": "jexxe-audiovisual",
+  "interface": {
+    "displayName": "Estudio audiovisual"
+  },
+  "plugins": [
+    {
+      "name": "estudio-audiovisual",
+      "source": {
+        "source": "local",
+        "path": "./plugins/estudio-audiovisual"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
