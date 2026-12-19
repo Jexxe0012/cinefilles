@@ -1,0 +1,43 @@
+{
+  "name": "cinefilles",
+  "version": "1.1.0",
+  "description": "Instala la skill Cinefilles para crear, mezclar y verificar videos en Codex con FFmpeg y ElevenLabs opcional.",
+  "bin": {
+    "cinefilles": "bin/cinefilles.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin/cinefilles.cjs",
+    "instalar.cjs",
+    "plugins/cinefilles/skills/cinefilles/SKILL.md",
+    "plugins/cinefilles/skills/cinefilles/agents/openai.yaml",
+    "plugins/cinefilles/skills/cinefilles/references/*.md",
+    "plugins/cinefilles/skills/cinefilles/scripts/*.cjs"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.cjs"
+  },
+  "keywords": [
+    "codex",
+    "skills",
+    "video",
+    "ffmpeg",
+    "elevenlabs"
+  ],
+  "author": "Jexxe0012",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jexxe0012/cinefilles.git"
+  },
+  "homepage": "https://github.com/Jexxe0012/cinefilles#readme",
+  "bugs": {
+    "url": "https://github.com/Jexxe0012/cinefilles/issues"
+  },
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

@@ -1,92 +1,87 @@
-# Estudio audiovisual · 1.0.0
+# Cinefilles
 
-Skill para Codex que convierte una idea o material existente en un video. Incluye dirección creativa, montaje, mezcla de audio y revisión para distintos formatos. El modo híbrido combina el trabajo local con ElevenLabs cuando la persona que usa la skill decide generar recursos.
+**Una skill de Codex para producir y editar videos.** Crea Reels, historias, piezas educativas y cortos a partir de una idea o del material que ya tienes. Combina montaje y verificación locales con ElevenLabs opcional para narración, música y efectos.
 
-## Instalar desde GitHub
+## Instalar en Codex
 
-En Codex, copia este pedido para instalar la skill desde la versión 1.0.0.
+Necesitas Node.js 20 o posterior. Elige una sola vía de instalación. El comando que usa GitHub también requiere Git.
+
+### Desde GitHub
+
+```sh
+npx github:Jexxe0012/cinefilles#v1.1.0 install
+```
+
+En el siguiente turno de Codex escribe `$cinefilles`. Si aún no aparece, reinicia Codex. Por ejemplo, puedes empezar sin generar material de pago.
+
+> $cinefilles Prepará solo el guion de un Reel de 15 segundos sobre el primer brote de una planta. Indicá qué se ve y qué se oye en cada plano. Trabajá en local.
+
+### Desde el paquete descargado
+
+En [versiones de Cinefilles](https://github.com/Jexxe0012/cinefilles/releases/tag/v1.1.0) encontrarás el paquete npm y el ZIP. Para instalar el archivo `.tgz` desde la carpeta de descargas usa
+
+```sh
+npx ./cinefilles-1.1.0.tgz install
+```
+
+Para usar el ZIP, extrae la carpeta completa y abre una terminal donde está `instalar.cjs`. Puedes ver el destino antes de instalar.
+
+```sh
+node instalar.cjs --ver
+node instalar.cjs
+node bin/cinefilles.cjs doctor
+```
+
+Para escribir guiones sin Node.js, copia la carpeta `plugins/cinefilles/skills/cinefilles` completa en `~/.agents/skills/`. Comprueba que el archivo `~/.agents/skills/cinefilles/SKILL.md` existe.
+
+### Con el instalador de Codex
+
+Pega en Codex este pedido para instalar la versión publicada en GitHub.
 
 ```text
-$skill-installer Instala la skill desde https://github.com/Jexxe0012/estudio-audiovisual/tree/v1.0.0/plugins/estudio-audiovisual/skills/estudio-audiovisual
+$skill-installer Instala la skill desde https://github.com/Jexxe0012/cinefilles/tree/v1.1.0/plugins/cinefilles/skills/cinefilles
 ```
 
-En el siguiente turno escribe `$estudio-audiovisual`. Si necesitas la prueba de audio y video sin descargar el ZIP, pídele a Codex que ejecute `scripts/comprobar.cjs` desde la carpeta de la skill instalada.
+### Como plugin de Codex
 
-## Instalar desde el ZIP
-
-[Descargar Estudio audiovisual 1.0.0](https://github.com/Jexxe0012/estudio-audiovisual/releases/download/v1.0.0/Estudio-Audiovisual-1.0.0.zip) · [Ver la versión](https://github.com/Jexxe0012/estudio-audiovisual/releases/tag/v1.0.0)
-
-Extrae el ZIP completo. Abre una terminal en la carpeta donde están `instalar.cjs` y este archivo. Con [Node.js](https://nodejs.org/) de una versión LTS reciente, ejecuta en Windows, macOS o Linux
+Si utilizas la CLI de Codex y prefieres el formato de plugin, ejecuta
 
 ```sh
-node instalar.cjs
+codex plugin marketplace add Jexxe0012/cinefilles --ref v1.1.0
+codex plugin add cinefilles@jexxe-audiovisual
 ```
 
-En el siguiente turno de Codex escribe `$estudio-audiovisual`. Si la skill todavía no aparece, reinicia Codex. Prueba con este pedido sin generar contenido de pago.
+Si usas el ZIP, conserva la carpeta en su ubicación definitiva con el directorio oculto `.agents` y sustituye la primera orden por `codex plugin marketplace add .`. Busca Cinefilles en el selector de Codex. El nombre puede llevar un prefijo. El plugin se gestiona con `codex plugin` por separado de una instalación directa.
 
-> $estudio-audiovisual Prepará solo un guion de 15 segundos para un Reel sobre cómo cuidar una planta. Quiero tres planos, los tiempos y el sonido de cada uno. Trabajá en local.
+## Comandos del instalador
 
-El instalador copia siete archivos en `~/.agents/skills/estudio-audiovisual`. Si ya definiste `CODEX_HOME`, usa su subcarpeta `skills`. Para ver el destino y los archivos sin copiarlos, ejecuta `node instalar.cjs --ver`. El instalador conserva cualquier versión anterior y no modifica la configuración de Codex.
+Sustituye `install` en la orden que elegiste por la operación deseada. Para instalar una versión distinta usa el paquete o la etiqueta de esa versión.
 
-**También puedes hacerlo desde Codex.** Abre la carpeta extraída y pídele lo siguiente.
+| Comando | Efecto |
+| --- | --- |
+| `install --dry-run` | Muestra los archivos y el destino sin cambiar el perfil. |
+| `install` | Copia los siete archivos de la skill. Conserva cualquier instalación distinta que ya exista. |
+| `doctor` | Compara los archivos de la instalación directa con el paquete y prueba la mezcla y el video sin usar servicios externos. |
+| `update` | Guarda la carpeta actual fuera de `skills` e instala la versión de la CLI que estás ejecutando. |
+| `uninstall` | Retira solo la skill Cinefilles dejando un respaldo recuperable. |
+| `--version` | Indica la versión de la CLI. |
 
-> Revisá este paquete y ejecutá node instalar.cjs para instalar la skill en mi perfil. Comprobá la instalación sin usar servicios externos.
+La ruta normal es `~/.agents/skills/cinefilles`. Si se define `CODEX_HOME`, usa `$CODEX_HOME/skills/cinefilles`. En ausencia de esa variable también reconoce una copia en `~/.codex/skills/cinefilles`. El instalador imprime la ruta del respaldo. Para restaurarlo, retira la copia activa y devuelve la carpeta guardada a su ubicación original.
 
-## Probar la producción local
+**Si usabas Estudio audiovisual**, la versión anterior se conserva con su nombre. Tras comprobar Cinefilles puedes retirar esa copia de la lista de skills para evitar duplicados. Si tienes el plugin anterior usa `codex plugin remove estudio-audiovisual@jexxe-audiovisual` antes de cambiar de versión del catálogo.
 
-Para el mezclador y la prueba se requieren Node.js y [FFmpeg](https://ffmpeg.org/download.html) con libx264, AAC y filtros de audio. Instálalos en el equipo si faltan. El ZIP no incluye binarios. Con FFmpeg accesible desde la terminal, ejecuta en la misma carpeta
+## Audio y video locales
 
-```sh
-node probar.cjs
-```
+Instala [FFmpeg](https://ffmpeg.org/download.html) con libx264, AAC y filtros de audio. Si está fuera del PATH, define `FFMPEG` con la ruta absoluta del ejecutable. La prueba `doctor` crea dos tonos, mide si la música baja y vuelve a su nivel, genera un MP4 vertical de tres segundos, decodifica sus 72 cuadros con audio y limpia los archivos temporales. Un código de salida 2 indica que la prueba de medios pasó pero los archivos de la instalación directa faltan o difieren. El diagnóstico no verifica la cuenta de ElevenLabs.
 
-La prueba usa dos tonos para comprobar que la música baja al entrar la voz y recupera su volumen. Luego crea y decodifica un MP4 vertical de tres segundos, verifica los 72 fotogramas y limpia los archivos temporales. Funciona antes y después de instalar. Sirve para probar el equipo sin subir archivos, iniciar sesión ni gastar créditos.
+- **Local.** «$cinefilles Usá mis grabaciones para armar un Reel 9:16 y un post 4:5. Conservá los originales y la misma mezcla en ambos. Sin subir archivos».
+- **Híbrido, predeterminado.** «$cinefilles Armá un video de 20 segundos sobre la lluvia. Usá mis clips y proponé una locución de ElevenLabs. Estimá los créditos y esperá mi aprobación para generar».
+- **Generativo.** Indica qué planos, música o efectos deseas crear y el presupuesto disponible.
 
-Si FFmpeg está fuera del PATH, indica su ruta en la misma terminal antes de ejecutar la prueba. En PowerShell usa `$env:FFMPEG = 'C:\ruta\a\ffmpeg.exe'`. En macOS o Linux usa `export FFMPEG="/ruta/a/ffmpeg"`. Sustituye esos ejemplos por la ruta real.
+## Privacidad y revisión
 
-## Modos de uso
+La CLI no incluye dependencias npm ni scripts automáticos de instalación. El instalador usa módulos de Node.js y copia archivos locales. Los gestores necesitan conexión para descargar el paquete. Puedes revisar [el instalador](instalar.cjs), [el mezclador](plugins/cinefilles/skills/cinefilles/scripts/mezclar.cjs) y [las instrucciones de la skill](plugins/cinefilles/skills/cinefilles/SKILL.md).
 
-- **Local.** Pide «en local, sin subir archivos» para usar solamente los recursos de tu equipo. Para guiones y planificación basta con la skill.
-- **Híbrido, predeterminado.** El montaje sigue siendo local. Para generar voz, música u otros recursos instala y conecta el plugin de ElevenLabs con tu propia cuenta. Los créditos, modelos y permisos dependen de esa cuenta. Una estimación de generación puede crear un borrador remoto.
-- **Generativo.** Pide explícitamente qué recursos quieres generar. El uso depende de las herramientas conectadas y del presupuesto autorizado.
+Cada persona conecta su propia cuenta de ElevenLabs si decide utilizarla. El paquete no contiene cuentas, claves ni créditos. Una estimación de generación puede crear un borrador remoto. Canva, Impeccable, Video Understanding y la skill para tráileres son opcionales.
 
-Ejemplo de edición local
-
-> $estudio-audiovisual Con mis clips y mi narración armá un Reel 9:16 y un post 4:5. Conservá los originales y usá la misma mezcla para ambos. Hacelo en local.
-
-Ejemplo de producción híbrida
-
-> $estudio-audiovisual Prepará un video de 20 segundos sobre la lluvia. Usá mis clips y proponé una voz en español de ElevenLabs. Antes de generar, indicame el costo y esperá mi aprobación.
-
-El paquete no incorpora cuentas, claves ni créditos. Canva, Impeccable, Video Understanding y crear-trailer-proyecto son complementos opcionales. Algunas técnicas de animación requieren herramientas adicionales según el proyecto.
-
-## Otras formas de instalar
-
-Elige una sola vía para evitar duplicados.
-
-**Copia manual.** Copia la carpeta completa `plugins/estudio-audiovisual/skills/estudio-audiovisual` en `~/.agents/skills/`. Comprueba que `~/.agents/skills/estudio-audiovisual/SKILL.md` exista. Esta vía también sirve si solo necesitas escribir guiones y no tienes Node.js.
-
-**Plugin de Codex.** Si tu versión de la CLI incluye `codex plugin`, puedes instalar desde el repositorio con los comandos siguientes.
-
-```sh
-codex plugin marketplace add Jexxe0012/estudio-audiovisual --ref v1.0.0
-codex plugin add estudio-audiovisual@jexxe-audiovisual
-```
-
-Para instalar el plugin desde el ZIP, conserva la carpeta extraída en su ubicación definitiva, incluido el directorio oculto `.agents`. Desde esa carpeta ejecuta
-
-```sh
-codex plugin marketplace add .
-codex plugin add estudio-audiovisual@jexxe-audiovisual
-codex plugin list -m jexxe-audiovisual
-```
-
-Busca `Estudio audiovisual` en el selector de skills de Codex. La instalación como plugin puede mostrar el nombre con un prefijo.
-
-## Actualizar o desinstalar
-
-Con la instalación directa o manual, conserva una copia de cualquier personalización fuera de las carpetas de skills. Para actualizar, mueve la carpeta instalada a un lugar de respaldo y ejecuta el instalador de la nueva versión. Para desinstalar basta con retirarla de la ubicación de instalación. Deja intactas las carpetas donde guardaste tus videos.
-
-Si elegiste el plugin local, usa `codex plugin remove estudio-audiovisual@jexxe-audiovisual`. Para retirar también su catálogo usa `codex plugin marketplace remove jexxe-audiovisual`.
-
-Consulta la [guía de skills de Codex](https://developers.openai.com/codex/skills/) y la [guía de distribución de plugins](https://developers.openai.com/plugins/build/plugins) para conocer las opciones de instalación y detección.
+Para verificar el código fuente en una copia del repositorio, ejecuta `node --test test/cli.test.cjs` y `node probar.cjs`. La segunda orden requiere FFmpeg.
