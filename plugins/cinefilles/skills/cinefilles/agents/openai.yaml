@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinefilles"
+  short_description: "Crea y edita videos con producción local y ElevenLabs"
+  default_prompt: "Usa $cinefilles para crear un reel con montaje local, narración de ElevenLabs y subtítulos sincronizados."

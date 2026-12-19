@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const name = 'estudio-audiovisual';
+const name = 'cinefilles';
 const source = path.join(__dirname, 'plugins', name, 'skills', name);
 const paths = [
   'SKILL.md', 'agents/openai.yaml', 'references/direccion.md',
@@ -74,7 +74,7 @@ function install() {
     for (const d of [...dirs.reverse(), target]) { try { fs.rmdirSync(d); } catch {} }
     throw err;
   }
-  console.log('Skill instalada. En el próximo turno de Codex escribe $estudio-audiovisual.');
+  console.log('Skill instalada. En el próximo turno de Codex escribe $cinefilles.');
   console.log('Para probar el audio y el video local, ejecuta node probar.cjs en esta carpeta.');
 }
 

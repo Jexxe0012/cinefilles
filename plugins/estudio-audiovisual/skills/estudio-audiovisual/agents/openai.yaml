@@ -1,4 +1,0 @@
-interface:
-  display_name: "Estudio audiovisual"
-  short_description: "Crea y edita videos con producción local y ElevenLabs"
-  default_prompt: "Usa $estudio-audiovisual para crear un reel con montaje local, narración de ElevenLabs y subtítulos sincronizados."

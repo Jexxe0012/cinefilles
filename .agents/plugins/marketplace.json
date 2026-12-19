@@ -1,14 +1,14 @@
 {
   "name": "jexxe-audiovisual",
   "interface": {
-    "displayName": "Estudio audiovisual"
+    "displayName": "Cinefilles"
   },
   "plugins": [
     {
-      "name": "estudio-audiovisual",
+      "name": "cinefilles",
       "source": {
         "source": "local",
-        "path": "./plugins/estudio-audiovisual"
+        "path": "./plugins/cinefilles"
       },
       "policy": {
         "installation": "AVAILABLE",

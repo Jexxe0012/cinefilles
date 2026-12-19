@@ -7,8 +7,10 @@ const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 
 const RATE = 48000;
-const local = path.join(os.homedir(), '.cache', 'estudio-audiovisual', 'ffmpeg.exe');
-const ffmpeg = process.env.FFMPEG || (process.platform === 'win32' && fs.existsSync(local) ? local : 'ffmpeg');
+const cached = process.platform === 'win32' && ['cinefilles', 'estudio-audiovisual']
+  .map(name => path.join(os.homedir(), '.cache', name, 'ffmpeg.exe'))
+  .find(file => fs.existsSync(file));
+const ffmpeg = process.env.FFMPEG || cached || 'ffmpeg';
 const help = [
   'node mezclar.cjs plan.json mezcla.wav',
   'node mezclar.cjs --ffmpeg    Muestra la ruta usada por este script.',

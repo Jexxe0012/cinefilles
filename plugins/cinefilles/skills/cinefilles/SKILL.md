@@ -1,9 +1,9 @@
 ---
-name: estudio-audiovisual
+name: cinefilles
 description: Crea, monta, adapta o corrige videos con producción local y ElevenLabs en modo híbrido. Úsala para Reels, historias y posts de Instagram, TikTok, Shorts, YouTube, piezas narradas, educativas, musicales, de marca o personales, y para sus guiones y storyboards. Si el encargo central es un tráiler o una demo de proyecto, prioriza crear-trailer-proyecto cuando esté disponible. Para analizar un clip sin editarlo o generar solo audio o una imagen, prefiere la herramienta específica.
 ---
 
-# Estudio audiovisual
+# Cinefilles
 
 Dirige la pieza a partir de lo que debe ver, oír y recordar el público. Toma las decisiones creativas que haya delegado el usuario. Si pide una idea, un guion o un presupuesto, entrega solo eso. Si pide video, produce un archivo reproducible y compruébalo.
 

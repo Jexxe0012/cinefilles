@@ -60,7 +60,7 @@ function test(dir) {
 }
 
 function main() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'estudio-av-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(),'cinefilles-'));
   try { test(dir); }
   finally {
     for (const name of ['plan.json','voz.wav','base.wav','mezcla.wav','prueba.mp4']) {

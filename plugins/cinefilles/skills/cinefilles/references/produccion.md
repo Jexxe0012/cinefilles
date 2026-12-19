@@ -5,20 +5,20 @@
 Trabaja en una carpeta del proyecto separada de la instalación. Conserva originales, escena editable, audio y exportaciones con nombres distintos. Resuelve `scripts` a partir del directorio que contiene este `SKILL.md`, tanto si la instalación fue como skill personal como si se instaló el plugin. Los siguientes ejemplos usan PowerShell. Sustituye la ruta según la instalación.
 
 ```powershell
-$estudio = '/ruta/real/a/skills/estudio-audiovisual'
-$env:FFMPEG = node "$estudio/scripts/mezclar.cjs" --ffmpeg
+$cinefilles = '/ruta/real/a/skills/cinefilles'
+$env:FFMPEG = node "$cinefilles/scripts/mezclar.cjs" --ffmpeg
 & $env:FFMPEG -version
 ```
 
 En macOS o Linux puedes usar una terminal POSIX.
 
 ```sh
-estudio="/ruta/real/a/skills/estudio-audiovisual"
-export FFMPEG="$(node "$estudio/scripts/mezclar.cjs" --ffmpeg)"
+cinefilles="/ruta/real/a/skills/cinefilles"
+export FFMPEG="$(node "$cinefilles/scripts/mezclar.cjs" --ffmpeg)"
 "$FFMPEG" -version
 ```
 
-En los comandos de abajo usa `"$FFMPEG"` en lugar de `& $env:FFMPEG` para una terminal POSIX. El mezclador requiere Node.js y FFmpeg. Busca el ejecutable según la variable `FFMPEG`, la caché opcional de Windows en `~/.cache/estudio-audiovisual/ffmpeg.exe` y el PATH. Usa una ruta absoluta sin argumentos para fijar el ejecutable. Para probar la instalación, ejecuta `node "$estudio/scripts/comprobar.cjs"`. Las dos señales y el MP4 de prueba se crean en una carpeta temporal que luego se limpia. Evita modificar las dependencias de la aplicación para producir el video.
+En los comandos de abajo usa `"$FFMPEG"` en lugar de `& $env:FFMPEG` para una terminal POSIX. El mezclador requiere Node.js y FFmpeg. Busca el ejecutable según la variable `FFMPEG`, la caché opcional de Windows en `~/.cache/cinefilles/ffmpeg.exe` o la de la versión anterior, y el PATH. Usa una ruta absoluta sin argumentos para fijar el ejecutable. Para probar la instalación, ejecuta `node "$cinefilles/scripts/comprobar.cjs"`. Las dos señales y el MP4 de prueba se crean en una carpeta temporal que luego se limpia. Evita modificar las dependencias de la aplicación para producir el video.
 
 ## Preparar imagen y tiempo
 
@@ -44,7 +44,7 @@ Guarda un plan JSON junto a las pistas. Este ejemplo supone una toma de voz de h
 ```
 
 ```powershell
-node "$estudio/scripts/mezclar.cjs" plan.json mezcla.wav
+node "$cinefilles/scripts/mezclar.cjs" plan.json mezcla.wav
 ```
 
 El [mezclador](../scripts/mezclar.cjs) lee la primera pista de audio de cada archivo. Las rutas se resuelven respecto al JSON. `inicio` coloca la toma en el montaje, `desde` elige dónde comenzar a leer el archivo y `duracion` de una pista indica cuánto usar desde ese punto. Todos los tiempos están en segundos. Sin duración de pista, se usa hasta el final del audio decodificado. Si no cabe, el script se detiene. Revisa la toma antes de decidir si ampliar el video o recortar silencios. `entrada` y `salida` son fundidos dentro de la toma. `db` ajusta la ganancia. Las posiciones, fundidos y ganancias omitidos valen cero.

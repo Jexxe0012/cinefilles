@@ -1,3 +1,3 @@
 #!/usr/bin/env node
 'use strict';
-require('./plugins/estudio-audiovisual/skills/estudio-audiovisual/scripts/comprobar.cjs');
+require('./plugins/cinefilles/skills/cinefilles/scripts/comprobar.cjs');
