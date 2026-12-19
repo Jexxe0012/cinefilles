@@ -4,17 +4,31 @@
 
 ## Instalar en Codex
 
-Necesitas Node.js 20 o posterior. Elige una sola vía de instalación. El comando que usa GitHub también requiere Git.
+Necesitas Node.js 20 o posterior. Elige una sola vía de instalación.
+
+### Desde npm
+
+```sh
+npx cinefilles install
+```
+
+Esta orden descarga [Cinefilles desde npm](https://www.npmjs.com/package/cinefilles) e instala la skill en tu perfil. Si quieres instalar exactamente la versión 1.1.0, usa `npx cinefilles@1.1.0 install`.
+
+También puedes instalar la misma skill con `npm exec -- cinefilles install` o `pnpm dlx cinefilles install`.
+
+Para verificar la instalación y probar el audio y el video con [FFmpeg](#audio-y-video-locales), ejecuta `npx cinefilles doctor`. La prueba es local y no consume créditos de ElevenLabs.
+
+En el siguiente turno de Codex escribe `$cinefilles`. Si aún no aparece, reinicia Codex. Puedes empezar con un guion.
+
+> $cinefilles Prepará solo el guion de un Reel de 15 segundos sobre el primer brote de una planta. Indicá qué se ve y qué se oye en cada plano. Trabajá en local.
 
 ### Desde GitHub
+
+Esta opción requiere Git.
 
 ```sh
 npx github:Jexxe0012/cinefilles#v1.1.0 install
 ```
-
-En el siguiente turno de Codex escribe `$cinefilles`. Si aún no aparece, reinicia Codex. Por ejemplo, puedes empezar sin generar material de pago.
-
-> $cinefilles Prepará solo el guion de un Reel de 15 segundos sobre el primer brote de una planta. Indicá qué se ve y qué se oye en cada plano. Trabajá en local.
 
 ### Desde el paquete descargado
 
