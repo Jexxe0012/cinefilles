@@ -12,6 +12,7 @@ const stat = p => fs.lstatSync(p, {throwIfNoEntry:false});
 const folders = ['agents','references','scripts'];
 // Escribir la entrada al final para que Codex solo vea una instalación completa.
 const paths = [
+  'LICENSE',
   'agents/openai.yaml','references/direccion.md','references/elevenlabs.md',
   'references/produccion.md','scripts/comprobar.cjs','scripts/mezclar.cjs','SKILL.md'
 ];
@@ -101,7 +102,7 @@ function manage(command, dry=false) {
   if (command === 'doctor') {
     console.log('Node.js ' + process.version);
     console.log(!exists ? 'No se encontró una instalación directa en este perfil.' :
-      identical ? 'Los siete archivos coinciden con el paquete.' : 'La instalación difiere del paquete.');
+      identical ? 'Los ' + files.length + ' archivos coinciden con el paquete.' : 'La instalación difiere del paquete.');
     console.log('ElevenLabs es opcional. No se consultarán cuentas ni se usarán créditos.');
     const result = spawnSync(process.execPath,[path.join(source,'scripts','comprobar.cjs')],{
       windowsHide:true,stdio:'inherit'
@@ -117,6 +118,9 @@ function manage(command, dry=false) {
     throw Error('Hay otra versión o personalizaciones. Se conservó sin cambios. Usa update para sustituirla con respaldo.');
   }
   if (command === 'update' && !exists) throw Error('No se encontró Cinefilles. Usa install.');
+  if (command !== 'uninstall') {
+    console.log('Licencia de Jexxe0012 · Puedes monetizar tus videos. Revender, redistribuir u ofrecer la skill como servicio requiere permiso escrito. Consulta LICENSE.');
+  }
   if (dry) {
     if (exists) console.log('Se guardaría la carpeta actual fuera de skills.');
     if (command !== 'uninstall') console.log('Se copiarían:\n' + paths.join('\n'));

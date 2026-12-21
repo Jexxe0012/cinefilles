@@ -51,6 +51,22 @@ test('La vista previa no escribe. La instalación se puede repetir.',t=>{
   assert.ok(fs.existsSync(path.join(target,'scripts','mezclar.cjs')));
 });
 
+test('El paquete, la CLI y la skill instalada ofrecen la misma licencia',t=>{
+  const {run,home,target}=setup(t);
+  const license=fs.readFileSync(path.join(root,'LICENSE'),'utf8');
+  assert.ok(license.trim());
+  assert.equal(pkg.license,'SEE LICENSE IN LICENSE');
+  assert.equal(run(['license']),license);
+  assert.deepEqual(fs.readdirSync(home),[]);
+  run(['install']);
+  const file=path.join(target,'LICENSE');
+  assert.equal(fs.readFileSync(file,'utf8'),license);
+  fs.unlinkSync(file);
+  run(['install'],1);
+  run(['update']);
+  assert.equal(fs.readFileSync(file,'utf8'),license);
+});
+
 test('Actualización y retiro conservan una copia recuperable fuera de skills',t=>{
   const {run,home,main,target}=setup(t);
   run(['install']);
